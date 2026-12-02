@@ -1,3 +1,60 @@
+USE ht26_2_1dl301_group_6
+
+
+;CREATE TABLE Department (
+    DepartmentID INT PRIMARY KEY,
+    Name VARCHAR(50) NOT NULL,
+    Description VARCHAR(200),
+    ParentID INT,
+
+    FOREIGN KEY (ParentID)
+        REFERENCES Department(DepartmentID)
+);
+
+CREATE TABLE Users(
+    User_ID INT PRIMARY KEY,
+    UserName VARCHAR(100) NOT NULL,
+    SSN CHAR(12) NOT NULL UNIQUE,
+
+    Street VARCHAR(100) NOT NULL,
+    ZipCode VARCHAR(5) NOT NULL,
+    City VARCHAR(50) NOT NULL,
+    Country VARCHAR(50) NOT NULL,
+
+    Email_Address VARCHAR(100) NOT NULL UNIQUE,
+    Phone_nr VARCHAR(12) NOT NULL,
+    Password VARCHAR(50) NOT NULL,
+    Newsletter BOOLEAN NOT NULL DEFAULT FALSE
+    );
+
+
+CREATE TABLE Orders(
+    Order_ID INT PRIMARY KEY,
+    Order_Date DATE NOT NULL,
+    Status VARCHAR(100) NOT NULL,
+    Date_Last_Change DATE NOT NULL,
+    Payment_Reference VARCHAR(64) NOT NULL,
+    Tracking_Number VARCHAR(100),
+    User_ID INT NOT NULL,
+    FOREIGN KEY (User_ID)
+        REFERENCES Users(User_ID)
+);
+
+CREATE TABLE Contain(
+    Order_ID INT NOT NULL,
+    Product_ID INT NOT NULL,
+    Unit_Price DECIMAL(8,2) NOT NULL,
+    Quantity INT NOT NULL,
+    PRIMARY KEY(Order_ID, Product_ID),
+
+    FOREIGN KEY(Order_ID)
+        REFERENCES Orders(Order_ID),
+    FOREIGN KEY(Product_ID)
+        REFERENCES Orders(Product_ID)
+
+);
+
+
 
 
 
