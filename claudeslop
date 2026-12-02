@@ -1,0 +1,126 @@
+
+-- IF NOT EXISTS: an existing Department table is left untouched
+CREATE TABLE IF NOT EXISTS Department (
+    Department_ID      INT           NOT NULL AUTO_INCREMENT,
+    Name               VARCHAR(100)  NOT NULL,
+    Short_description  VARCHAR(255)  NOT NULL,
+    Description        TEXT          NOT NULL,
+    ParentDep_ID       INT           NULL,
+    PRIMARY KEY (Department_ID),
+    CONSTRAINT fk_department_parent
+        FOREIGN KEY (ParentDep_ID) REFERENCES Department (Department_ID)
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE Product (
+    Product_ID         INT           NOT NULL AUTO_INCREMENT,
+    Product_name       VARCHAR(150)  NOT NULL,
+    Short_description  VARCHAR(255)  NOT NULL,
+    Description        TEXT          NOT NULL,
+    Stock_quantity     INT           NOT NULL DEFAULT 0,
+    Featured           BOOLEAN       NOT NULL DEFAULT FALSE,
+    Is_active          BOOLEAN       NOT NULL DEFAULT TRUE,
+    Department_ID      INT           NOT NULL,
+    PRIMARY KEY (Product_ID),
+    CONSTRAINT chk_product_stock CHECK (Stock_quantity >= 0),
+    CONSTRAINT fk_product_department
+        FOREIGN KEY (Department_ID) REFERENCES Department (Department_ID)
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE RetailPrice (
+    Product_ID         INT           NOT NULL,
+    Original_price     DECIMAL(10,2) NOT NULL,
+    Tax                DECIMAL(5,2)  NOT NULL,
+    Discount           DECIMAL(5,2)  NOT NULL DEFAULT 0,
+    PRIMARY KEY (Product_ID),
+    CONSTRAINT chk_price_original CHECK (Original_price >= 0),
+    CONSTRAINT chk_price_tax CHECK (Tax >= 0),
+    CONSTRAINT chk_price_discount CHECK (Discount BETWEEN 0 AND 100),
+    CONSTRAINT fk_price_product
+        FOREIGN KEY (Product_ID) REFERENCES Product (Product_ID)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE ProductKeyword (
+    Product_ID         INT           NOT NULL,
+    Keyword            VARCHAR(50)   NOT NULL,
+    PRIMARY KEY (Product_ID, Keyword),
+    CONSTRAINT fk_keyword_product
+        FOREIGN KEY (Product_ID) REFERENCES Product (Product_ID)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE User (
+    User_ID            INT           NOT NULL AUTO_INCREMENT,
+    SSN                CHAR(12)      NOT NULL,
+    User_name          VARCHAR(100)  NOT NULL,
+    Email              VARCHAR(255)  NOT NULL,
+    Phone              VARCHAR(20)   NOT NULL,
+    Password_hash      VARCHAR(255)  NOT NULL,
+    Newsletter         BOOLEAN       NOT NULL DEFAULT FALSE,
+    PRIMARY KEY (User_ID),
+    CONSTRAINT uq_user_ssn UNIQUE (SSN),
+    CONSTRAINT uq_user_email UNIQUE (Email)
+);
+
+CREATE TABLE Address (
+    User_ID            INT           NOT NULL,
+    Street             VARCHAR(150)  NOT NULL,
+    City               VARCHAR(100)  NOT NULL,
+    Country            VARCHAR(100)  NOT NULL DEFAULT 'Sweden',
+    Zip_code           VARCHAR(10)   NOT NULL,
+    PRIMARY KEY (User_ID),
+    CONSTRAINT fk_address_user
+        FOREIGN KEY (User_ID) REFERENCES User (User_ID)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE Orders (
+    Order_ID           INT           NOT NULL AUTO_INCREMENT,
+    Order_date         DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    Status             ENUM('new','open','dispatched') NOT NULL DEFAULT 'new',
+    Date_last_change   DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP
+                                     ON UPDATE CURRENT_TIMESTAMP,
+    Payment_reference  CHAR(64)      NOT NULL,
+    Tracking_number    VARCHAR(50)   NULL,
+    User_ID            INT           NOT NULL,
+    PRIMARY KEY (Order_ID),
+    CONSTRAINT fk_orders_user
+        FOREIGN KEY (User_ID) REFERENCES User (User_ID)
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE Contains (
+    Order_ID           INT           NOT NULL,
+    Product_ID         INT           NOT NULL,
+    Unit_price         DECIMAL(10,2) NOT NULL,
+    Quantity           INT           NOT NULL,
+    PRIMARY KEY (Order_ID, Product_ID),
+    CONSTRAINT chk_contains_price CHECK (Unit_price >= 0),
+    CONSTRAINT chk_contains_quantity CHECK (Quantity > 0),
+    CONSTRAINT fk_contains_order
+        FOREIGN KEY (Order_ID) REFERENCES Orders (Order_ID)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_contains_product
+        FOREIGN KEY (Product_ID) REFERENCES Product (Product_ID)
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE Review (
+    Review_ID          INT           NOT NULL AUTO_INCREMENT,
+    Rating             TINYINT       NOT NULL,
+    Comment            TEXT          NULL,
+    Review_date        DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    User_ID            INT           NOT NULL,
+    Product_ID         INT           NOT NULL,
+    PRIMARY KEY (Review_ID),
+    CONSTRAINT uq_review_user_product UNIQUE (User_ID, Product_ID),
+    CONSTRAINT chk_review_rating CHECK (Rating BETWEEN 1 AND 5),
+    CONSTRAINT fk_review_user
+        FOREIGN KEY (User_ID) REFERENCES User (User_ID)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_review_product
+        FOREIGN KEY (Product_ID) REFERENCES Product (Product_ID)
+        ON DELETE CASCADE
+);
