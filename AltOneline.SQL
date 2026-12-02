@@ -25,6 +25,13 @@ CREATE TABLE Review (
     ProductID INT NOT NULL References Product(Product ID)
 );
 
+CREATE TABLE Product_Keyword(
+    Keyword VARCHAR(30) NOT NULL,
+    Product_ID INT NOT NULL,
+    PRIMARY KEY (Product_ID, Keyword),
+    FOREIGN KEY(Product_ID) REFERENCES Product (Product_ID)
+);
+
 
 CREATE TABLE App_User(
     Newsletter BOOLEAN DEFAULT FALSE NOT NULL,
