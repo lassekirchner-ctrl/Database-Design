@@ -24,6 +24,13 @@ CREATE TABLE Product(
         FOREIGN KEY(Department_ID) REFERENCES Department (Department_ID)
 );
 
+CREATE TABLE Product_Keyword(
+    Keyword VARCHAR(30) NOT NULL,
+    Product_ID INT NOT NULL,
+    PRIMARY KEY (Product_ID, Keyword),
+    FOREIGN KEY(Product_ID) REFERENCES Product (Product_ID)
+);
+
 CREATE TABLE Users(
     User_ID INT PRIMARY KEY,
     UserName VARCHAR(100) NOT NULL,
