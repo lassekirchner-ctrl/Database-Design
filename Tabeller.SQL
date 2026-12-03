@@ -88,3 +88,24 @@ CREATE TABLE Review(
     FOREIGN KEY (Product_ID) REFERENCES Product(Product_ID),
     FOREIGN KEY (User_ID) REFERENCES User(User_ID) 
 );
+
+ALTER TABLE Department
+DROP FOREIGN KEY Department_ibfk_1;
+
+ALTER TABLE Product
+DROP FOREIGN KEY Product_ibfk_1;
+
+ALTER TABLE Department
+MODIFY DepartmentID INT NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE Department
+ADD FOREIGN KEY (ParentID) REFERENCES Department (DepartmentID);
+
+ALTER TABLE Product
+ADD FOREIGN KEY (DepartmentID) REFERENCES Department (DepartmentID);
+
+INSERT INTO Department (Name, ParentID)
+VALUES ('Electronics', NULL)
+
+INSERT INTO Department (Name, ParentID)
+VALUES ('Furniture', NULL)
