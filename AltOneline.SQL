@@ -66,3 +66,9 @@ ADD FOREIGN KEY (ParentID) REFERENCES Department (DepartmentID);
 
 ALTER TABLE Product
 ADD FOREIGN KEY (DepartmentID) REFERENCES Department (DepartmentID);
+
+INSERT INTO Department (Name, ParentID)
+VALUES ('Electronics', NULL)
+
+INSERT INTO Department (Name, ParentID)
+VALUES ('Furniture', NULL)
