@@ -20,8 +20,8 @@ CREATE TABLE Product(
     Tax Decimal(3,2) NOT NULL DEFAULT 1,
     Discount Decimal (3,2) NOT NULL DEFAULT 1,
     PRIMARY KEY (Product_ID),
-    Department_ID INT NOT NULL,
-        FOREIGN KEY(Department_ID) REFERENCES Department (Department_ID)
+    DepartmentID INT NOT NULL,
+        FOREIGN KEY(DepartmentID) REFERENCES Department (DepartmentID)
 );
 
 CREATE TABLE Product_Keyword(
