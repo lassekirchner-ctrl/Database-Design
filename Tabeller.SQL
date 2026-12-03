@@ -140,3 +140,6 @@ CREATE TABLE Pages (
     Titel VARCHAR(150),
     Brödtext TEXT
 );
+
+INSERT INTO Pages (Page_name, Titel, Brödtext)
+VALUE ('Homepage', 'Hej och välkommen till Databas dropshipco', 'Shoppa på!')
