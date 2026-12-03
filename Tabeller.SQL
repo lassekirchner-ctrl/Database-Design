@@ -109,3 +109,18 @@ VALUES ('Electronics', NULL)
 
 INSERT INTO Department (Name, ParentID)
 VALUES ('Furniture', NULL)
+
+ALTER TABLE Orders
+DROP FOREIGN KEY Orders_ibfk_1;
+
+ALTER TABLE Review
+DROP FOREIGN KEY Reviews_ibfk_2;
+
+ALTER TABLE Users
+MODIFY User_ID INT NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE Orders
+ADD FOREIGN KEY (User_ID) REFERENCES Users (USer_ID);
+
+ALTER TABLE Review
+ADD FOREIGN KEY (User_ID) REFERENCES Users (User_ID);
