@@ -50,3 +50,19 @@ CREATE TABLE App_User(
     User,
     SSN INT NOT NULL,
 )
+
+USE ht26_2_1dl301_group_6 ;
+ALTER TABLE Department
+DROP FOREIGN KEY Department_ibfk_1;
+
+ALTER TABLE Product
+DROP FOREIGN KEY Product_ibfk_1;
+
+ALTER TABLE Department
+MODIFY DepartmentID INT NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE Department
+ADD FOREIGN KEY (ParentID) REFERENCES Department (DepartmentID);
+
+ALTER TABLE Product
+ADD FOREIGN KEY (DepartmentID) REFERENCES Department (DepartmentID);
