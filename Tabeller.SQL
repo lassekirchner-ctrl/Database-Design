@@ -143,3 +143,10 @@ CREATE TABLE Pages (
 
 INSERT INTO Pages (Page_name, Titel, Brödtext)
 VALUE ('Homepage', 'Hej och välkommen till Databas dropshipco', 'Shoppa på!')
+
+CREATE VIEW Homepage_txt AS
+SELECT Page_name, Titel, Brodtext FROM Pages WHERE Text_ID = 1;
+
+CREATE VIEW Homepage_featured AS
+SELECT Product_name, Product_description, Stock_quantity, Original_price, Discount
+FROM Product WHERE Featured = TRUE;
