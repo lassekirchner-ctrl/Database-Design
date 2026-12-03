@@ -150,3 +150,7 @@ SELECT Page_name, Titel, Brodtext FROM Pages WHERE Text_ID = 1;
 CREATE VIEW Homepage_featured AS
 SELECT Product_name, Product_description, Stock_quantity, Original_price, Discount
 FROM Product WHERE Featured = TRUE;
+
+CREATE VIEW Homepage_topdep AS
+SELECT Name, Description FROM Department WHERE DepartmentID IS NULL;
+
