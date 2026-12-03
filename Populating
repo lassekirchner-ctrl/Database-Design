@@ -1,0 +1,4 @@
+
+
+INSERT INTO Department (Name, ParentID)
+VALUES ('Home Appliances',1)
