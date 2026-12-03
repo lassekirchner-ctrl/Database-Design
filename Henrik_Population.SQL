@@ -1,0 +1,15 @@
+VALUES ('Storage', 2);
+VALUES ('Desks', 2);
+VALUES ('Office chairs', 2);
+VALUES('Mahogany Bookshelf', 'A finely hand crafted bookshelf. Made from locally sourced premium Mahogany wood', FALSE, 11, 11199, 1.25, 1, 6)
+VALUES('Malå reclineable chair', 'High quality office chair with a solid steel frame. Made from authentic Swedish steel. Seat and support padded with woven cotton of the highest quality. Designed in Malå, Sweden.', FALSE, 37, 7899, 1.25, 1, 4)
+VALUES('BioLundi ajdustable desk', 'Convenient ajdustable dest for everyday use. Perfect for the home office. Can easily change from sitting to standing in a moment. 75 cm adjustable distance.', TRUE, 9, 6799, 1.25, 1, 2)
+
+INSERT INTO Users(UserName, SSN, Email_Address, Phone_nr, Password, Newsletter, Street, ZipCode, City, Country)
+
+VALUES('Marla Björkström', '198904183489', 'marlabarla@hotmail.com', '0714713835', 'GnarlyMarla123', FALSE, 'Lyckygatan 2', '75234', 'Uppsala', 'Sweden'),
+('Sune Bensson', '199905233519', 'SurrealaSune@bing.com', '07192573546', 'SunesSommar2014', TRUE, 'Luthagsesplanaden 27A', '75255', 'Uppsala', 'Sweden');
+
+INSERT INTO Review(Review_Date, Review_Comment, Rating, User_ID, Product_ID)
+VALUES('2026-10-27', 'It is a very pretty chair but can sometimes give me a backache after prolonged use. Neck support is somewhat lacking and the lumbar support does not match my body. But very stylish and fits well in my home. Will put in my sons room since he has moved out.', 3, 1, 7);
+
