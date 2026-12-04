@@ -154,3 +154,11 @@ FROM Product WHERE Featured = TRUE;
 CREATE VIEW Homepage_topdep AS
 SELECT Name, Description FROM Department WHERE ParentID IS NULL;
 
+UPDATE Department SET Description = 'Appliances, gaming and gadgets for everyone' WHERE DepartmentID = 1;
+UPDATE Department SET Description = 'Furniture for your home and office' WHERE DepartmentID = 2;
+UPDATE Department SET Description = 'Appliances for everyday life' WHERE DepartmentID = 3;
+UPDATE Department SET Description = 'Stylish chairs for work and home' WHERE DepartmentID = 4;
+UPDATE Department SET Description = 'Well crafted desks for home and office' WHERE DepartmentID = 5;
+UPDATE Department SET Description = 'Shelves, cabinets and other storage' WHERE DepartmentID = 6;
+UPDATE Department SET Description = 'Everything a gamer needs' WHERE DepartmentID = 7;
+UPDATE Department SET Description = 'Lamps and light fixtures for every room' WHERE DepartmentID = 8;
