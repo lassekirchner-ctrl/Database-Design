@@ -1,4 +1,4 @@
-CREATE OR REPLACE VIEW Related_products AS
+CREATE VIEW Related_products AS
 SELECT DISTINCT k1.Product_ID AS Source_ID,
        p.Product_ID, p.Product_name, p.Product_description,
        ROUND(p.Original_price * (p.Discount) * (p.Tax), 2) AS Current_price
