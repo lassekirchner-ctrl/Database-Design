@@ -166,7 +166,8 @@ UPDATE Department SET Description = 'Everything a gamer needs' WHERE DepartmentI
 UPDATE Department SET Description = 'Lamps and light fixtures for every room' WHERE DepartmentID = 8;
 
 
-;CREATE VIEW On_sale AS SELECT Product_name, Original_price, Discount
+;
+CREATE VIEW On_sale AS SELECT Product_name, Original_price, Discount
 FROM Product WHERE Discount < 1
 ORDER BY Discount ASC;
 
