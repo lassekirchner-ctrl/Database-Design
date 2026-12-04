@@ -26,3 +26,8 @@ UPDATE Department SET Description = 'Lamps and light fixtures for every room' WH
 
 INSERT INTO Department (Name, ParentID)
 VALUES ('Home Appliances',1)
+
+INSERT INTO Product (Product_ID, Product_name, Product_Description,
+    Featured, Stock_quantity, Original_price, Tax, Discount, DepartmentID)
+VALUES (1, 'PS5', 'Latest and most powerful console from SONY',
+    1, 50, 8000.00, 1.25, 1.00, 7);
