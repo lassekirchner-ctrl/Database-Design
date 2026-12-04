@@ -151,9 +151,10 @@ CREATE VIEW Homepage_featured AS
 SELECT Product_name, Product_description, ROUND(Original_price * Discount * Tax, 2), Product_ID
 FROM Product WHERE Featured = TRUE;
 
-
 CREATE VIEW Homepage_topdep AS
-SELECT Name, Description FROM Department WHERE ParentID IS NULL;
+SELECT Name, Description, DepartmentID
+FROM Department WHERE ParentID IS NULL;
+
 
 UPDATE Department SET Description = 'Appliances, gaming and gadgets for everyone' WHERE DepartmentID = 1;
 UPDATE Department SET Description = 'Furniture for your home and office' WHERE DepartmentID = 2;
