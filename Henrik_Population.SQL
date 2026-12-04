@@ -36,3 +36,8 @@ VALUES (1, 'PS5', 'Latest and most powerful console from SONY',
 INSERT INTO Product_Keyword (Keyword, Product_ID)
 VALUES ('Gaming', 1);
 
+
+
+INSERT INTO Users(UserName, SSN, Email_Address, Phone_nr, Password, Newsletter, Street, ZipCode, City, Country)
+VALUES('Marla Björkström', '198904183489', 'marlabarla@hotmail.com', '0714713835', 'GnarlyMarla123', FALSE, 'Lyckygatan 2', '75234', 'Uppsala', 'Sweden'),
+
