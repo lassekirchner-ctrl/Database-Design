@@ -46,3 +46,13 @@ Password, Newsletter, Street, ZipCode, City, Country)
 VALUES('Marla Björkström', '198904183489', 'marlabarla@hotmail.com', '0714713835', 
 'GnarlyMarla123', FALSE, 'Lyckygatan 2', '75234', 'Uppsala', 'Sweden'),
 
+
+INSERT INTO Orders (Order_ID, Order_Date, Status, Date_Last_Change,
+    Payment_Reference, Tracking_Number, User_ID)
+VALUES (1, '2026-12-02', 'New', '2026-12-02', 'PR00001', NULL, 3);
+
+
+INSERT INTO Contain (Order_ID, Product_ID, Unit_Price, Quantity)
+VALUES (1, 8, 12750.00, 1),
+       (1, 13, 186.25, 3);
+
