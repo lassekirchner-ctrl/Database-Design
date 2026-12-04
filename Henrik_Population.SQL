@@ -13,3 +13,11 @@ VALUES('Marla Björkström', '198904183489', 'marlabarla@hotmail.com', '07147138
 INSERT INTO Review(Review_Date, Review_Comment, Rating, User_ID, Product_ID)
 VALUES('2026-10-27', 'It is a very pretty chair but can sometimes give me a backache after prolonged use. Neck support is somewhat lacking and the lumbar support does not match my body. But very stylish and fits well in my home. Will put in my sons room since he has moved out.', 3, 1, 7);
 
+UPDATE Department SET Description = 'Appliances, gaming and gadgets for everyone' WHERE DepartmentID = 1;
+UPDATE Department SET Description = 'Furniture for your home and office' WHERE DepartmentID = 2;
+UPDATE Department SET Description = 'Appliances for everyday life' WHERE DepartmentID = 3;
+UPDATE Department SET Description = 'Stylish chairs for work and home' WHERE DepartmentID = 4;
+UPDATE Department SET Description = 'Well crafted desks for home and office' WHERE DepartmentID = 5;
+UPDATE Department SET Description = 'Shelves, cabinets and other storage' WHERE DepartmentID = 6;
+UPDATE Department SET Description = 'Everything a gamer needs' WHERE DepartmentID = 7;
+UPDATE Department SET Description = 'Lamps and light fixtures for every room' WHERE DepartmentID = 8;
