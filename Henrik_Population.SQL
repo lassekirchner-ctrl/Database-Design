@@ -21,3 +21,8 @@ UPDATE Department SET Description = 'Well crafted desks for home and office' WHE
 UPDATE Department SET Description = 'Shelves, cabinets and other storage' WHERE DepartmentID = 6;
 UPDATE Department SET Description = 'Everything a gamer needs' WHERE DepartmentID = 7;
 UPDATE Department SET Description = 'Lamps and light fixtures for every room' WHERE DepartmentID = 8;
+
+
+
+INSERT INTO Department (Name, ParentID)
+VALUES ('Home Appliances',1)
