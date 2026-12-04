@@ -167,3 +167,17 @@ UPDATE Department SET Description = 'Lamps and light fixtures for every room' WH
 ;CREATE VIEW On_sale AS SELECT Product_name, Original_price, Discount
 FROM Product WHERE Discount < 1
 ORDER BY Discount ASC;
+
+USE ht26_2_1dl301_group_6 ;
+CREATE VIEW Department_Products AS
+SELECT p.DepartmentID, p.Product_name,
+       p.Product_Description, p.Product_ID,
+       ROUND(p.Original_price * p.Discount * p.Tax, 2) AS Retail_price,
+       ROUND(AVG(Review.Rating), 2) AS Average_rating
+FROM Product p 
+
+LEFT JOIN Review ON Review.Product_ID = p.Product_ID
+
+GROUP BY p.Product_ID, p.Product_name, p.Product_Description,
+         p.Original_price, p.Discount, p.Tax;
+
