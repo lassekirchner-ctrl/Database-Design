@@ -31,3 +31,8 @@ INSERT INTO Product (Product_ID, Product_name, Product_Description,
     Featured, Stock_quantity, Original_price, Tax, Discount, DepartmentID)
 VALUES (1, 'PS5', 'Latest and most powerful console from SONY',
     1, 50, 8000.00, 1.25, 1.00, 7);
+
+
+INSERT INTO Product_Keyword (Keyword, Product_ID)
+VALUES ('Gaming', 1);
+
