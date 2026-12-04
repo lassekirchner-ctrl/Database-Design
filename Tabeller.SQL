@@ -180,4 +180,9 @@ LEFT JOIN Review ON Review.Product_ID = p.Product_ID
 
 GROUP BY p.Product_ID, p.Product_name, p.Product_Description,
          p.Original_price, p.Discount, p.Tax;
+USE ht26_2_1dl301_group_6 ;
+SELECT * FROM Department_Products 
+
+
+ORDER BY Average_Rating DESC;
 
