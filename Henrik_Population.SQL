@@ -63,5 +63,15 @@ WHERE ParentID IS NULL;
 
 
 
+CREATE OR REPLACE VIEW Homepage_featured AS
+SELECT Product_ID, Product_name, Product_Description,
+       ROUND(Original_price * Discount * Tax, 2) AS Current_price
+FROM Product
+WHERE Featured = TRUE;
+
+
+
+
+
 CREATE VIEW Homepage_txt AS
 SELECT Page_name, Title, Body_text FROM Pages WHERE Text_ID = 1;
