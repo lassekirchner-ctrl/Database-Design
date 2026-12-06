@@ -55,7 +55,7 @@ INSERT INTO Contain (Order_ID, Product_ID, Unit_Price, Quantity)
 VALUES (1, 8, 12750.00, 1),
        (1, 13, 186.25, 3);
 
-CREATE OR REPLACE VIEW Homepage_topdep AS
+CREATE VIEW Homepage_topdep AS
 SELECT Name, Description, DepartmentID
 FROM Department
 WHERE ParentID IS NULL;
