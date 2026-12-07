@@ -193,8 +193,6 @@ SELECT * FROM Department_Products
 ORDER BY Average_Rating DESC;
 
 -- Creating indexes for Keyword and Discount
-USE ht26_2_1dl301_group_6 ;
-
 CREATE INDEX idxproduct_discount
 ON Product(Discount);
 
